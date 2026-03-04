@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arfiniar | Cultura y Tradición del Carnaval de Barranquilla</title>
+    <meta name="description" content="Blog informativo dedicado a la historia, danzas y actualidad del Carnaval de Barranquilla. Descubre la riqueza cultural de Colombia en Arfiniar.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variables de Color y Diseño */
+        :root {
+            --primary-color: #D32F2F; /* Rojo Festivo */
+            --secondary-color: #FBC02D; /* Amarillo Oro */
+            --dark-color: #212121;
+            --light-color: #FAFAFA;
+            --text-color: #424242;
+            --overlay: rgba(0, 0, 0, 0.6);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reseteo Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--light-color);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--dark-color);
+        }
+
+        /* Utilidades */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* Navegación */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Menú Hamburguesa (Móvil) */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1533130061792-64b345e4a833?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            color: #ffffff;
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        /* Sección Acerca de */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Artículos Informativos (Blog) */
+        .blog-section {
+            background-color: #f4f4f4;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .blog-date {
+            font-size: 12px;
+            color: #9e9e9e;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Footer y Políticas de Google Ads */
+        footer {
+            background-color: var(--dark-color);
+            color: #ffffff;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            color: #cccccc;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cccccc;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* Modales para Políticas (Privacidad y Términos) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: var(--dark-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                background-color: #ffffff;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                padding: 15px 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">Arfiniar.</div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#historia">La Historia</a></li>
+                    <li><a href="#articulos">Artículos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="menu-toggle" id="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>El Pulso del Carnaval de Barranquilla</h1>
+            <p>Un espacio informativo dedicado a preservar, estudiar y divulgar la riqueza cultural de la Obra Maestra del Patrimonio Oral e Inmaterial de la Humanidad.</p>
+            <a href="#historia" class="btn">Explorar Contenido</a>
+        </div>
+    </section>
+
+    <main>
+        <section class="section-padding" id="historia">
+            <div class="container about-grid">
+                <div>
+                    <h2>Orígenes y Tradición</h2>
+                    <p>El Carnaval de Barranquilla es el evento folclórico y cultural más importante de Colombia. Arfiniar nace como un repositorio documental para entender cómo las tradiciones indígenas, africanas y europeas convergieron en la cuenca del Río Magdalena para crear este magno evento.</p>
+                    <br>
+                    <p>Desde la histórica Batalla de Flores hasta la Muerte de Joselito, analizamos de manera objetiva y académica la evolución de los disfraces, las danzas tradicionales como el Garabato y la cumbia, y el impacto sociocultural del carnaval en la identidad caribeña contemporánea.</p>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1516997184893-611a134a4769?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Danzantes tradicionales en celebración" class="about-img">
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding blog-section" id="articulos">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Últimas Publicaciones</h2>
+                    <p>Investigaciones y crónicas sobre los hacedores del carnaval.</p>
+                </div>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1563299796-b729d0af5dfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Máscaras de Carnaval">
+                        <div class="blog-content">
+                            <span class="blog-date">15 de Febrero, 2026</span>
+                            <h3>La evolución de la Marimonda</h3>
+                            <p>Análisis sociológico del disfraz más representativo del barranquillero, su origen como burla a la clase alta y su estandarización moderna.</p>
+                            <br>
+                            <a href="#">Leer artículo completo →</a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1533107862482-0440407bcbf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Instrumentos musicales tradicionales">
+                        <div class="blog-content">
+                            <span class="blog-date">02 de Febrero, 2026</span>
+                            <h3>El tambor alegre y la flauta de millo</h3>
+                            <p>Un recorrido por la organología del carnaval. Cómo los instrumentos marcan el ritmo de la cumbia y estructuran el desarrollo de las comparsas.</p>
+                            <br>
+                            <a href="#">Leer artículo completo →</a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1542360534-119102c91811?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Grupos de baile en la calle">
+                        <div class="blog-content">
+                            <span class="blog-date">28 de Enero, 2026</span>
+                            <h3>Preservación del Patrimonio</h3>
+                            <p>Documentación sobre los retos actuales que enfrentan los hacedores del carnaval para mantener intactas sus tradiciones ante la comercialización.</p>
+                            <br>
+                            <a href="#">Leer artículo completo →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Arfiniar</h3>
+                    <p>Blog informativo dedicado a la investigación, documentación y divulgación de la cultura del Carnaval de Barranquilla.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto Real</h3>
+                    <p><strong>Dirección:</strong> Cra. 54 #59-167, Barranquilla, Atlántico, Colombia</p>
+                    <p><strong>Teléfono:</strong> +57 (605) 312 4567</p>
+                    <p><strong>Email:</strong> informacion@arfiniar.com</p>
+                    <p><strong>Horario de atención:</strong> Lunes a Viernes de 8:00 AM a 5:00 PM</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Políticas Legales</h3>
+                    <ul class="footer-links">
+                        <li><a onclick="openModal('privacyModal')">Política de Privacidad</a></li>
+                        <li><a onclick="openModal('termsModal')">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Arfiniar. Todos los derechos reservados. Este es un sitio web de carácter estrictamente informativo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('privacyModal')">&times;</span>
+            <h2>Política de Privacidad</h2>
+            <br>
+            <p><strong>Última actualización:</strong> Enero 2026</p>
+            <br>
+            <p>En Arfiniar, accesible desde nuestro portal web, una de nuestras principales prioridades es la privacidad de nuestros visitantes. Este documento de Política de Privacidad contiene los tipos de información que recopilamos y registramos, y cómo la utilizamos, cumpliendo estrictamente con las normativas internacionales de protección de datos.</p>
+            <br>
+            <h3>Recopilación de la Información</h3>
+            <p>El sitio web opera de forma netamente informativa. No recopilamos datos financieros. Si usted se contacta con nosotros vía correo electrónico, retendremos su nombre e información de contacto únicamente para responder a sus consultas de investigación o comentarios sobre nuestros artículos.</p>
+            <br>
+            <h3>Uso de Cookies</h3>
+            <p>Utilizamos cookies técnicas estrictamente necesarias para el correcto funcionamiento del sitio web y herramientas analíticas básicas que nos ayudan a entender qué artículos sobre el Carnaval de Barranquilla son de mayor interés para nuestra audiencia.</p>
+        </div>
+    </div>
+
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('termsModal')">&times;</span>
+            <h2>Términos y Condiciones</h2>
+            <br>
+            <p><strong>Última actualización:</strong> Enero 2026</p>
+            <br>
+            <h3>1. Uso del Sitio Web</h3>
+            <p>Arfiniar es un blog informativo. El contenido proporcionado en este sitio web tiene fines estrictamente educativos y culturales. Nos esforzamos por mantener la información sobre el Carnaval de Barranquilla actualizada y precisa, citando fuentes históricas, pero no asumimos responsabilidad por errores omisivos.</p>
+            <br>
+            <h3>2. Propiedad Intelectual</h3>
+            <p>Los textos de investigación publicados en este blog son propiedad de Arfiniar. Se permite la reproducción parcial de nuestros artículos con fines educativos siempre que se cite explícitamente a Arfiniar como fuente original. Las imágenes utilizadas son de carácter ilustrativo y pertenecen a sus respectivos autores en plataformas de licencia abierta.</p>
+            <br>
+            <h3>3. Enlaces a Terceros</h3>
+            <p>Nuestro blog puede contener enlaces a sitios web de terceros o archivos históricos. No tenemos control sobre el contenido, políticas de privacidad o prácticas de los sitios de terceros.</p>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad Menú Móvil
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Efecto sombra en el Header al hacer scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Smooth Scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active'); // Cierra el menú en móvil
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Funcionalidad para Modales de Google Ads (Políticas)
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Evita scroll de fondo
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restaura scroll
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
